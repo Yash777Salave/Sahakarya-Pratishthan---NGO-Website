@@ -17,7 +17,7 @@ const Home = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length); // loop back to the first image
-    }, 2000); // change image every 1 second
+    }, 3000); // change image every 3 seconds
 
     return () => clearInterval(interval); // clean up the interval on component unmount
   }, [images.length]);

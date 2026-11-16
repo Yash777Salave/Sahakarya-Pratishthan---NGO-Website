@@ -5,6 +5,7 @@ import childlogo from "../Assets/child-edu.jpg";
 import treePlantation from "../Assets/contributionImage/Treeplantation.jpg";
 import animals from "../Assets/contributionImage/animals.jpg";
 import donateFood from "../Assets/contributionImage/donateFood.jpg";
+import childEdu from "../Assets/child-edu.jpg";
 import CountUp from "react-countup";
 import { useNavigate } from "react-router-dom";
 import fourthImage from "../Assets/homeImages/fourthImage.jpg";
@@ -49,7 +50,7 @@ const Work = () => {
     },
 
     {
-      image: donateFood,
+      image: childEdu,
       title: "Extra Activities",
       text: "",
       route: "/extraActivity",
