@@ -35,7 +35,7 @@ function App() {
           <Route path="/foodDonation" element={<FoodDonation />} />
           <Route path="/extraActivity" element={<ExtraActivities />} />
           <Route path="/team" element={<Team />} />
-          <Route path="/donateUs" element={<Donation />} />
+          <Route path="/donate-us" element={<Donation />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
 

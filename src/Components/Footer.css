@@ -1,0 +1,576 @@
+/* ==========================================================================
+   Sahakarya Pratishthan Modern Footer Styles (Footer.css)
+   WCAG 2.2 AA Accessible | Mobile-First Responsive | High-Performance Design System
+   ========================================================================== */
+
+.sh-footer {
+  width: 100%;
+  background-color: #0b1120;
+  color: #94a3b8;
+  font-family: inherit;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sh-footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1rem, 3.5vw, 2.5rem) 2rem clamp(1rem, 3.5vw, 2.5rem);
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Main Footer Grid (4 Balanced Columns)
+   ========================================================================== */
+.sh-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 1fr 1.3fr;
+  gap: clamp(1.75rem, 3vw, 3rem);
+  margin-bottom: 3.5rem;
+  align-items: start; /* Ensure all 4 columns align at the top */
+}
+
+/* Column Base Styling */
+.sh-footer-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  min-height: auto !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+/* Reset any legacy App.css styles on nav elements inside footer */
+.sh-footer nav,
+.sh-footer .sh-footer-nav-wrapper {
+  display: block !important;
+  min-height: auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+}
+
+/* Standardized, Pixel-Perfect Column Headings */
+.sh-footer h3.sh-footer-heading,
+.sh-footer .sh-footer-heading {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.01em !important;
+  margin: 0 0 1.35rem 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  display: inline-block !important;
+  text-align: left !important;
+  text-transform: none !important;
+  font-family: inherit !important;
+  line-height: 1.3 !important;
+  width: auto !important;
+  vertical-align: top !important;
+}
+
+.sh-footer-heading::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2.5px;
+  background-color: #e65100;
+  border-radius: 2px;
+  margin-top: 0.45rem;
+}
+
+/* ==========================================================================
+   Column 1: Brand & Identity
+   ========================================================================== */
+.sh-footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  margin-bottom: 1.25rem;
+  align-self: flex-start;
+}
+
+.sh-footer-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: brightness(1.05);
+}
+
+.sh-footer-brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.sh-footer-brand-subtitle {
+  font-size: 0.50rem;
+  font-weight: 600;
+  color: #ff9800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sh-footer-about {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #94a3b8;
+  margin: 0 0 1.25rem 0;
+  max-width: 360px;
+}
+
+.sh-footer-reg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+  align-self: flex-start;
+}
+
+.sh-reg-icon {
+  color: #4ade80;
+  font-size: 0.85rem;
+}
+
+/* Social Media Icons */
+.sh-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sh-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: transform 0.2s ease,
+              background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.sh-social-link:hover {
+  transform: translateY(-3px);
+  color: #ffffff;
+}
+
+.sh-social-link.social-linkedin:hover {
+  background-color: #0a66c2;
+  border-color: #0a66c2;
+  box-shadow: 0 4px 14px rgba(10, 102, 194, 0.4);
+}
+
+.sh-social-link.social-youtube:hover {
+  background-color: #ff0000;
+  border-color: #ff0000;
+  box-shadow: 0 4px 14px rgba(255, 0, 0, 0.4);
+}
+
+.sh-social-link.social-instagram:hover {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  border-color: #d6249f;
+  box-shadow: 0 4px 14px rgba(214, 36, 159, 0.4);
+}
+
+.sh-social-link.social-whatsapp:hover {
+  background-color: #25d366;
+  border-color: #25d366;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+}
+
+.sh-social-link.social-facebook:hover {
+  background-color: #1877f2;
+  border-color: #1877f2;
+  box-shadow: 0 4px 14px rgba(24, 119, 242, 0.4);
+}
+
+/* ==========================================================================
+   Columns 2 & 3: Link Lists
+   ========================================================================== */
+.sh-footer-links-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sh-footer-link-item {
+  margin: 0;
+  padding: 0;
+}
+
+.sh-footer-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.935rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.2rem 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sh-footer-nav-link:hover {
+  color: #ff9800;
+  transform: translateX(4px);
+}
+
+.sh-nav-bullet {
+  font-size: 0.75rem;
+  color: #e65100;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sh-footer-nav-link:hover .sh-nav-bullet {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Column 4: WhatsApp Group, Newsletter & Contact
+   ========================================================================== */
+
+/* WhatsApp Group Invitation Card */
+.sh-whatsapp-card {
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.25);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sh-whatsapp-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sh-whatsapp-badge-icon {
+  font-size: 1.4rem;
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+.sh-whatsapp-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.sh-whatsapp-desc {
+  font-size: 0.825rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.sh-whatsapp-join-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  background-color: #25d366;
+  color: #ffffff !important;
+  font-size: 0.885rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 42px;
+}
+
+.sh-whatsapp-join-btn:hover {
+  background-color: #20ba5a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.45);
+}
+
+/* Newsletter Subscription Form */
+.sh-newsletter-form-box {
+  margin-bottom: 1.5rem;
+}
+
+.sh-newsletter-text {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.45;
+  margin: 0 0 0.75rem 0;
+}
+
+.sh-newsletter-form {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sh-newsletter-form:focus-within {
+  border-color: #ff9800;
+  box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
+}
+
+.sh-newsletter-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.sh-newsletter-input::placeholder {
+  color: #64748b;
+}
+
+.sh-newsletter-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: #e65100;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sh-newsletter-submit-btn:hover {
+  background-color: #f57c00;
+}
+
+.sh-newsletter-feedback {
+  font-size: 0.8rem;
+  margin-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sh-feedback-success {
+  color: #4ade80;
+}
+
+.sh-feedback-error {
+  color: #f87171;
+}
+
+/* Direct Contact Info */
+.sh-footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sh-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.885rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.sh-contact-icon {
+  font-size: 1rem;
+  color: #ff9800;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.sh-contact-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sh-contact-link:hover {
+  color: #ff9800;
+}
+
+/* ==========================================================================
+   Footer Bottom Bar & Legal Notice
+   ========================================================================== */
+.sh-footer-divider {
+  border: none;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+  margin: 0 0 2rem 0;
+}
+
+.sh-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.865rem;
+  color: #64748b;
+}
+
+.sh-footer-copyright {
+  margin: 0;
+}
+
+.sh-footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.sh-legal-link {
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sh-legal-link:hover {
+  color: #cbd5e1;
+}
+
+.sh-heart-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #94a3b8;
+}
+
+.sh-heart-icon {
+  color: #ef4444;
+  font-size: 0.85rem;
+  animation: heartBeat 2s infinite ease-in-out;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* ==========================================================================
+   Focus Visible Outlines (WCAG Compliance)
+   ========================================================================== */
+.sh-footer-brand-link:focus-visible,
+.sh-social-link:focus-visible,
+.sh-footer-nav-link:focus-visible,
+.sh-whatsapp-join-btn:focus-visible,
+.sh-newsletter-submit-btn:focus-visible,
+.sh-contact-link:focus-visible,
+.sh-legal-link:focus-visible {
+  outline: 2px solid #ff9800;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .sh-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .sh-footer-about {
+    max-width: 100%;
+  }
+}
+
+/* Mobile Screens (Below 768px) */
+@media (max-width: 767px) {
+  .sh-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .sh-footer-about {
+    max-width: 100%;
+  }
+
+  .sh-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .sh-footer-legal-links {
+    gap: 1rem;
+  }
+}
+
+/* Ultra Small Mobile (Below 380px) */
+@media (max-width: 379px) {
+  .sh-footer-container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .sh-footer-socials {
+    gap: 0.5rem;
+  }
+
+  .sh-social-link {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .sh-social-link,
+  .sh-footer-nav-link,
+  .sh-whatsapp-join-btn,
+  .sh-heart-icon {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -91,6 +91,7 @@
 import React from "react";
 import "../Components/About.css"; // Import custom CSS for styling
 import Navbar from "./Navbar";
+import Footer from "./Footer";
 
 const AboutUs = () => {
   return (
@@ -273,6 +274,7 @@ const AboutUs = () => {
           </p>
         </section>
       </div>
+      <Footer />
     </>
   );
 };
