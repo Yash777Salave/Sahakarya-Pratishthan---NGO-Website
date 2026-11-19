@@ -1,0 +1,665 @@
+/* ==========================================================================
+   Sahakarya Pratishthan Work & Impact Section Styles
+   Responsive | WCAG 2.2 AA Accessible | High-Performance Design System
+   ========================================================================== */
+
+.sh-work-wrapper {
+  width: 100%;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 40%, #fcfbf9 100%);
+  color: var(--sh-text-primary, #1e293b);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.sh-work-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3.5vw, 2.5rem);
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Section Headers (Consistent Typography & Visual Hierarchy)
+   ========================================================================== */
+.sh-section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 3rem auto;
+}
+
+.sh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: #fff3e0;
+  color: #e65100;
+  border: 1px solid rgba(230, 81, 0, 0.2);
+  margin-bottom: 0.9rem;
+}
+
+.sh-badge-icon {
+  font-size: 0.75rem;
+}
+
+.sh-section-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem 0;
+}
+
+.sh-title-highlight {
+  color: #e65100;
+  position: relative;
+  display: inline-block;
+}
+
+.sh-title-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 6px;
+  background-color: rgba(230, 81, 0, 0.18);
+  border-radius: 3px;
+  z-index: -1;
+}
+
+.sh-section-desc {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  color: #475569;
+  line-height: 1.65;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. Impact Metrics Grid (Animated Quantified Proof)
+   ========================================================================== */
+.sh-impact-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.sh-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.sh-impact-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-impact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -4px rgba(230, 81, 0, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  border-color: rgba(230, 81, 0, 0.3);
+}
+
+.sh-impact-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.sh-impact-card:hover .sh-impact-icon-wrapper {
+  transform: scale(1.1);
+}
+
+.icon-theme--blue { background: #e0f2fe; color: #0284c7; }
+.icon-theme--rose { background: #ffe4e6; color: #e11d48; }
+.icon-theme--emerald { background: #d1fae5; color: #059669; }
+.icon-theme--amber { background: #fef3c7; color: #d97706; }
+
+.sh-impact-number {
+  font-size: clamp(2.2rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.sh-impact-number-accent {
+  color: #e65100;
+}
+
+.sh-impact-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.4rem 0;
+  line-height: 1.3;
+}
+
+.sh-impact-desc {
+  font-size: 0.885rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. Methodology & Workflow Section ("The Way We Work")
+   ========================================================================== */
+.sh-process-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  background-color: #fbfcfd;
+}
+
+.sh-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.sh-process-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-process-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -4px rgba(15, 23, 42, 0.08);
+}
+
+.sh-process-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.sh-process-step-num {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #e65100;
+  background-color: #fff3e0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+}
+
+.sh-process-step-icon {
+  font-size: 1.25rem;
+  color: #64748b;
+}
+
+.sh-process-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.sh-process-card-desc {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Process Infographic Image Showcase */
+.sh-showcase-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sh-showcase-frame {
+  width: 100%;
+  max-width: 1180px;
+  background: #ffffff;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.sh-showcase-img {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.sh-showcase-meta {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sh-showcase-caption {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sh-showcase-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #059669;
+  background-color: #d1fae5;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   3. Key Initiatives / Contributions Grid
+   ========================================================================== */
+.sh-initiatives-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  background-color: #ffffff;
+}
+
+.sh-initiatives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.sh-initiative-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-align: left;
+}
+
+.sh-initiative-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -4px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  border-color: rgba(230, 81, 0, 0.35);
+}
+
+.sh-initiative-card:focus-visible {
+  outline: 3px solid #e65100;
+  outline-offset: 4px;
+}
+
+/* Initiative Media */
+.sh-card-image-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #f1f5f9;
+}
+
+.sh-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.sh-initiative-card:hover .sh-card-img {
+  transform: scale(1.06);
+}
+
+.sh-card-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-size: 0.725rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.tag-blue { background: #0284c7; color: #ffffff; }
+.tag-rose { background: #e11d48; color: #ffffff; }
+.tag-emerald { background: #059669; color: #ffffff; }
+.tag-amber { background: #d97706; color: #ffffff; }
+.tag-orange { background: #ea580c; color: #ffffff; }
+.tag-purple { background: #7c3aed; color: #ffffff; }
+
+/* Initiative Card Content */
+.sh-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sh-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.65rem 0;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.sh-initiative-card:hover .sh-card-title {
+  color: #e65100;
+}
+
+.sh-card-text {
+  font-size: 0.925rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 1.25rem 0;
+  flex: 1;
+}
+
+.sh-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #e65100;
+  font-size: 0.925rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.sh-card-action-arrow {
+  transition: transform 0.2s ease;
+}
+
+.sh-initiative-card:hover .sh-card-action-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   4. High-Impact Call To Action Banner
+   ========================================================================== */
+.sh-work-cta-section {
+  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(4rem, 6vw, 6rem) 0;
+  background-color: #ffffff;
+}
+
+.sh-work-cta-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 24px;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+}
+
+.sh-work-cta-box::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(230, 81, 0, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.sh-cta-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0 0 1rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.sh-cta-subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: #cbd5e1;
+  max-width: 680px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.sh-cta-button-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.sh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.85rem;
+  background: linear-gradient(135deg, #ff5722 0%, #e65100 100%);
+  color: #ffffff !important;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(230, 81, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  min-height: 48px;
+}
+
+.sh-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(230, 81, 0, 0.55);
+  filter: brightness(1.05);
+}
+
+.sh-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.85rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  min-height: 48px;
+}
+
+.sh-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.sh-btn-primary:focus-visible,
+.sh-btn-secondary:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Large Desktop (1440px and above) */
+@media (min-width: 1440px) {
+  .sh-work-container {
+    max-width: 1360px;
+  }
+}
+
+/* Medium Desktop & Tablet Landscape (1024px to 1279px) */
+@media (max-width: 1200px) {
+  .sh-impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .sh-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .sh-initiatives-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Tablet Portrait (768px to 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .sh-impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .sh-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .sh-initiatives-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile Screens (Below 768px) */
+@media (max-width: 767px) {
+  .sh-section-header {
+    margin-bottom: 2rem;
+  }
+
+  .sh-impact-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .sh-impact-card {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .sh-process-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .sh-initiatives-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .sh-card-body {
+    padding: 1.25rem;
+  }
+
+  .sh-cta-button-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sh-btn-primary,
+  .sh-btn-secondary {
+    width: 100%;
+  }
+
+  .sh-showcase-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Extra Small Mobile (Below 380px) */
+@media (max-width: 379px) {
+  .sh-work-container {
+    padding: 0 0.85rem;
+  }
+
+  .sh-impact-number {
+    font-size: 2rem;
+  }
+
+  .sh-card-title {
+    font-size: 1.15rem;
+  }
+}
+
+/* Reduced Motion (WCAG 2.2 AA) */
+@media (prefers-reduced-motion: reduce) {
+  .sh-impact-card,
+  .sh-process-card,
+  .sh-initiative-card,
+  .sh-card-img,
+  .sh-card-action-arrow,
+  .sh-btn-primary,
+  .sh-btn-secondary {
+    transition: none !important;
+    transform: none !important;
+  }
+}

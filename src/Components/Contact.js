@@ -80,7 +80,7 @@ const Contact = () => {
                 </Box>
                 <Box display="flex" alignItems="center" gap={1}>
                   <Email color="primary" />
-                  <Typography variant="body1">info@sahkaryapratisthan.org</Typography>
+                  <Typography variant="body1">sahakaryapratishthan.joinus@gmail.com</Typography>
                 </Box>
                 <Box display="flex" alignItems="center" gap={1}>
                   <LocationOn color="primary" />
