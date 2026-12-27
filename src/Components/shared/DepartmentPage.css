@@ -1,0 +1,812 @@
+/* ==========================================================================
+   Sahakarya Pratishthan Shared Department Page Design System
+   Matches About.css / Work.css / Testimonial.css / Footer.css
+   WCAG 2.2 AA Accessible | Mobile-First Responsive | GPU-Only Animations
+   ========================================================================== */
+
+.sh-dept-page {
+  --dept-accent: #e65100;
+  --dept-accent-soft: #fff3e0;
+  --dept-accent-border: rgba(230, 81, 0, 0.22);
+  --dept-accent-text: #9a3412;
+  --dept-glow: rgba(230, 81, 0, 0.28);
+
+  width: 100%;
+  color: var(--sh-text-primary, #1e293b);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 45%, #ffffff 100%);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.sh-dept-page *,
+.sh-dept-page *::before,
+.sh-dept-page *::after {
+  box-sizing: border-box;
+}
+
+/* Signature Theme Variants (Matches Work.js & About.js Icon Themes) */
+.sh-dept-page--blue {
+  --dept-accent: #0284c7;
+  --dept-accent-soft: #e0f2fe;
+  --dept-accent-border: rgba(2, 132, 199, 0.24);
+  --dept-accent-text: #075985;
+  --dept-glow: rgba(2, 132, 199, 0.3);
+}
+
+.sh-dept-page--rose {
+  --dept-accent: #e11d48;
+  --dept-accent-soft: #ffe4e6;
+  --dept-accent-border: rgba(225, 29, 72, 0.24);
+  --dept-accent-text: #9f1239;
+  --dept-glow: rgba(225, 29, 72, 0.28);
+}
+
+.sh-dept-page--emerald {
+  --dept-accent: #059669;
+  --dept-accent-soft: #d1fae5;
+  --dept-accent-border: rgba(5, 150, 105, 0.24);
+  --dept-accent-text: #065f46;
+  --dept-glow: rgba(5, 150, 105, 0.28);
+}
+
+.sh-dept-page--amber {
+  --dept-accent: #d97706;
+  --dept-accent-soft: #fef3c7;
+  --dept-accent-border: rgba(217, 119, 6, 0.26);
+  --dept-accent-text: #92400e;
+  --dept-glow: rgba(217, 119, 6, 0.3);
+}
+
+.sh-dept-page--purple {
+  --dept-accent: #7e22ce;
+  --dept-accent-soft: #f3e8ff;
+  --dept-accent-border: rgba(126, 34, 206, 0.24);
+  --dept-accent-text: #581c87;
+  --dept-glow: rgba(126, 34, 206, 0.28);
+}
+
+.sh-dept-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3.5vw, 2.5rem);
+  width: 100%;
+}
+
+/* ==========================================================================
+   Department Hero Banner
+   ========================================================================== */
+.sh-dept-hero {
+  position: relative;
+  min-height: clamp(320px, 50vh, 470px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #0f172a;
+  overflow: hidden;
+  padding: clamp(3.5rem, 6.5vw, 5.25rem) clamp(1rem, 3.5vw, 2.5rem);
+}
+
+.sh-dept-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.68) 0%,
+    rgba(11, 17, 32, 0.86) 100%
+  );
+  z-index: 0;
+}
+
+.sh-dept-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 35%,
+    var(--dept-glow) 0%,
+    transparent 62%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sh-dept-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: shDeptFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sh-dept-hero-icon-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--dept-accent-soft);
+  color: var(--dept-accent);
+  font-size: 1.75rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.15rem;
+  animation: shDeptFloat 4s ease-in-out infinite;
+}
+
+.sh-dept-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 0.9rem;
+}
+
+.sh-dept-page h1.sh-dept-hero-title {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+}
+
+.sh-dept-hero-subtitle {
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  line-height: 1.62;
+  color: #e2e8f0;
+  max-width: 650px;
+  margin: 0.95rem 0 1.65rem 0;
+}
+
+.sh-dept-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.sh-dept-btn-primary,
+.sh-dept-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.65rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  min-height: 46px;
+  transition: transform 0.22s ease,
+              box-shadow 0.22s ease,
+              background-color 0.22s ease,
+              border-color 0.22s ease,
+              filter 0.22s ease;
+}
+
+.sh-dept-btn-primary {
+  background: linear-gradient(135deg, #ff5722 0%, #e65100 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(230, 81, 0, 0.45);
+}
+
+.sh-dept-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(230, 81, 0, 0.55);
+  filter: brightness(1.05);
+}
+
+.sh-dept-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sh-dept-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.48);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Sibling Department Switcher Bar (Connects Every Cause Page)
+   ========================================================================== */
+.sh-dept-page nav.sh-dept-switcher {
+  display: block;
+  min-height: auto;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  padding: 0.85rem 0;
+}
+
+.sh-dept-switcher-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.sh-dept-switcher-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  min-height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.sh-dept-switcher-link:hover {
+  color: var(--dept-accent);
+  border-color: var(--dept-accent-border);
+  background: var(--dept-accent-soft);
+  transform: translateY(-1px);
+}
+
+.sh-dept-switcher-link.is-active {
+  background: var(--dept-accent);
+  border-color: var(--dept-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--dept-glow);
+}
+
+/* ==========================================================================
+   Optional Responsive Video Highlight Showcase
+   ========================================================================== */
+.sh-dept-media-band {
+  padding: clamp(2rem, 4vw, 3.25rem) 0 0.5rem 0;
+}
+
+.sh-dept-media-card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 24px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: center;
+}
+
+.sh-dept-media-frame {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+
+.sh-dept-video {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 46vw, 460px);
+  object-fit: cover;
+}
+
+.sh-dept-media-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 0;
+}
+
+.sh-dept-media-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--dept-accent-soft);
+  color: var(--dept-accent-text);
+  border: 1px solid var(--dept-accent-border);
+}
+
+.sh-dept-page h2.sh-dept-media-title {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+}
+
+.sh-dept-media-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Modernized Styling for Legacy *History.js Markup (Zero Data Loss)
+   ========================================================================== */
+.sh-dept-content-wrap .health-history-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 3.5vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+}
+
+/* Overview ("Why We Focus...") Card */
+.sh-dept-content-wrap .why-health-section {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-top: 4px solid var(--dept-accent);
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.07);
+  font-size: clamp(0.98rem, 1.2vw, 1.06rem);
+  line-height: 1.75;
+  color: #334155;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.sh-dept-content-wrap .why-health-section h1,
+.sh-dept-content-wrap .why-health-section h2,
+.sh-dept-content-wrap .why-health-section h3 {
+  color: #0f172a;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  font-weight: 800;
+  line-height: 1.28;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  margin: 0 0 1rem 0;
+}
+
+.sh-dept-content-wrap .why-health-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sh-dept-content-wrap .why-health-section li {
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  background: #f8fafc;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: 14px;
+  margin: 0;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.sh-dept-content-wrap .why-health-section li:hover {
+  transform: translateX(3px);
+  border-color: var(--dept-accent-border);
+  background: var(--dept-accent-soft);
+}
+
+.sh-dept-content-wrap .why-health-section li::before {
+  content: "✓";
+  position: absolute;
+  left: 0.9rem;
+  top: 0.9rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--dept-accent);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Section Divider Headings ("OUR Events", "STORIES OF Change") */
+.sh-dept-content-wrap .heading1.heading05 {
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
+.sh-dept-content-wrap .heading1.heading05 h3 {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sh-dept-content-wrap .stories-of {
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.sh-dept-content-wrap .heading05 h3 .color-font5 {
+  color: var(--dept-accent) !important;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem) !important;
+  font-weight: 800 !important;
+  font-style: normal;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.1rem;
+}
+
+.sh-dept-content-wrap .heading05 h3 .color-font5::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 6px;
+  background: var(--dept-accent-soft);
+  border-radius: 3px;
+  z-index: -1;
+}
+
+/* Event Showcase Cards (.work-section) */
+.sh-dept-content-wrap .work-section {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-radius: 22px;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  margin: 0 0 2rem 0;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.sh-dept-content-wrap .work-section:hover {
+  transform: translateY(-3px);
+  border-color: var(--dept-accent-border);
+  box-shadow: 0 20px 42px -12px rgba(15, 23, 42, 0.11);
+}
+
+.sh-dept-content-wrap h2.work-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  color: #0f172a;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  line-height: 1.3;
+  margin: 0 0 0.7rem 0;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--dept-accent);
+}
+
+.sh-dept-content-wrap p.work-text {
+  font-size: clamp(0.95rem, 1.15vw, 1.02rem);
+  color: #475569;
+  line-height: 1.72;
+  margin: 0 0 1.4rem 0;
+}
+
+/* Event Image Slider */
+.sh-dept-content-wrap .image-slider {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 920px;
+  padding-bottom: 1.75rem;
+}
+
+.sh-dept-content-wrap .slider-image {
+  width: 100%;
+  height: clamp(240px, 42vw, 460px);
+  object-fit: cover;
+  border-radius: 16px;
+  background-color: #f1f5f9;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.sh-dept-content-wrap .slick-dots li button:before {
+  color: var(--dept-accent);
+  font-size: 9px;
+}
+
+.sh-dept-content-wrap .slick-dots li.slick-active button:before {
+  color: var(--dept-accent);
+}
+
+.sh-dept-content-wrap .slick-prev:before,
+.sh-dept-content-wrap .slick-next:before {
+  color: var(--dept-accent);
+  font-size: 24px;
+}
+
+/* Stories of Change Review Cards & Responsive Carousel */
+.sh-dept-content-wrap .w-3\/4 {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-bottom: 2.25rem;
+}
+
+.sh-dept-content-wrap .w-3\/4 .slick-track {
+  display: flex;
+  align-items: stretch;
+}
+
+.sh-dept-content-wrap .w-3\/4 .slick-slide {
+  height: auto;
+  display: flex;
+}
+
+.sh-dept-content-wrap .w-3\/4 .slick-slide > div {
+  width: 100%;
+  display: flex;
+  margin: 0 10px;
+}
+
+.sh-dept-content-wrap .w-3\/4 .slick-dots {
+  bottom: -2rem;
+}
+
+.sh-dept-content-wrap .w-3\/4 .slick-dots li {
+  margin: 0 4px;
+}
+
+.sh-dept-content-wrap .w-3\/4 .slick-dots li button {
+  padding: 6px;
+}
+
+.sh-dept-content-wrap .education-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 20px;
+  height: auto;
+  min-height: 340px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.08);
+  margin: 0.75rem 0 1rem 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sh-dept-content-wrap .education-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dept-accent-border);
+  box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.13);
+}
+
+.sh-dept-content-wrap .education-card-header {
+  background: linear-gradient(135deg, var(--dept-accent-soft) 0%, #ffffff 100%);
+  padding: 1.5rem 1rem 1rem 1rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.sh-dept-content-wrap .education-card-header img {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 18px var(--dept-glow);
+}
+
+.sh-dept-content-wrap .education-card-content {
+  padding: 1.35rem 1.35rem 1.65rem 1.35rem;
+  gap: 0.6rem;
+  text-align: center;
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.sh-dept-content-wrap .education-card-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.sh-dept-content-wrap .education-card-content p:not(.education-card-name) {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Focus Visible States (WCAG 2.2 AA)
+   ========================================================================== */
+.sh-dept-btn-primary:focus-visible,
+.sh-dept-btn-secondary:focus-visible,
+.sh-dept-switcher-link:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes shDeptFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shDeptFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (320px - 1920px)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .sh-dept-media-card {
+    grid-template-columns: 1fr;
+  }
+
+  .sh-dept-media-info {
+    padding: 0.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .sh-dept-hero {
+    min-height: 290px;
+  }
+
+  .sh-dept-switcher-list {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.2rem;
+  }
+
+  .sh-dept-switcher-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sh-dept-hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sh-dept-btn-primary,
+  .sh-dept-btn-secondary {
+    width: 100%;
+  }
+
+  .sh-dept-content-wrap .slick-prev {
+    left: 6px;
+    z-index: 2;
+  }
+
+  .sh-dept-content-wrap .slick-next {
+    right: 6px;
+    z-index: 2;
+  }
+
+  .sh-dept-content-wrap .why-health-section li {
+    padding: 0.75rem 0.9rem 0.75rem 2.55rem;
+  }
+
+  .sh-dept-content-wrap .w-3\/4 {
+    padding-bottom: 2.5rem;
+  }
+
+  .sh-dept-content-wrap .w-3\/4 .slick-slide > div {
+    margin: 0 4px;
+  }
+
+  .sh-dept-content-wrap .education-card {
+    min-height: 280px;
+    border-radius: 18px;
+  }
+
+  .sh-dept-content-wrap .education-card-header {
+    padding: 1.25rem 1rem 0.9rem 1rem;
+  }
+
+  .sh-dept-content-wrap .education-card-header img {
+    width: 92px;
+    height: 92px;
+  }
+
+  .sh-dept-content-wrap .education-card-content {
+    padding: 1.15rem 1.1rem 1.35rem 1.1rem;
+  }
+
+  .sh-dept-content-wrap .education-card-name {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 379px) {
+  .sh-dept-container,
+  .sh-dept-content-wrap .health-history-container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .sh-dept-hero-icon-ring {
+    width: 54px;
+    height: 54px;
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-dept-hero-content,
+  .sh-dept-hero-icon-ring {
+    animation: none !important;
+  }
+
+  .sh-dept-btn-primary,
+  .sh-dept-btn-secondary,
+  .sh-dept-switcher-link,
+  .sh-dept-content-wrap .work-section,
+  .sh-dept-content-wrap .why-health-section li,
+  .sh-dept-content-wrap .education-card {
+    transition: none !important;
+  }
+}

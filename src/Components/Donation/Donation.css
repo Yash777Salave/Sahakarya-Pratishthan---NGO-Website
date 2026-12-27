@@ -1,0 +1,742 @@
+/* ==========================================================================
+   Sahakarya Pratishthan Donation Page Styles (Donation.css)
+   Matches About / Work / Testimonial / Footer Design System
+   WCAG 2.2 AA Accessible | Mobile-First Responsive | GPU-Only Animations
+   ========================================================================== */
+
+.sh-donate-page {
+  width: 100%;
+  color: var(--sh-text-primary, #1e293b);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.sh-donate-page *,
+.sh-donate-page *::before,
+.sh-donate-page *::after {
+  box-sizing: border-box;
+}
+
+.sh-donate-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3.5vw, 2.5rem);
+  width: 100%;
+}
+
+/* ==========================================================================
+   Hero Banner
+   ========================================================================== */
+.sh-donate-hero {
+  position: relative;
+  min-height: clamp(360px, 54vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #0f172a;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1rem, 3.5vw, 2.5rem) clamp(4.75rem, 8vw, 6.5rem);
+}
+
+.sh-donate-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(11, 17, 32, 0.88) 100%
+  );
+  z-index: 0;
+}
+
+.sh-donate-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(230, 81, 0, 0.3) 0%,
+    transparent 62%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sh-donate-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: shDonateFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sh-donate-hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: #fff3e0;
+  color: #e65100;
+  font-size: 1.7rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1.15rem;
+  animation: shDonateFloat 3.8s ease-in-out infinite;
+}
+
+.sh-donate-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff3e0;
+  background: rgba(230, 81, 0, 0.25);
+  border: 1px solid rgba(255, 152, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 0.9rem;
+}
+
+.sh-donate-page h1.sh-donate-hero-title {
+  font-size: clamp(2.15rem, 5vw, 3.6rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+}
+
+.sh-donate-hero-subtitle {
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  line-height: 1.62;
+  color: #e2e8f0;
+  max-width: 650px;
+  margin: 1rem 0 1.65rem 0;
+}
+
+.sh-donate-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.92rem 2rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff5722 0%, #e65100 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  min-height: 50px;
+  box-shadow: 0 6px 22px rgba(230, 81, 0, 0.5);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.sh-donate-hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(230, 81, 0, 0.6);
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   Live Stats Strip (Overlapping Hero Bottom)
+   ========================================================================== */
+.sh-donate-stats-band {
+  position: relative;
+  z-index: 2;
+  margin-top: -3.25rem;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.sh-donate-stats-grid {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.sh-donate-stat-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-radius: 20px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sh-donate-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(230, 81, 0, 0.3);
+  box-shadow: 0 22px 44px -12px rgba(230, 81, 0, 0.18);
+}
+
+.sh-donate-stat-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin: 0 0 0.2rem 0;
+}
+
+.sh-donate-stat-value {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.sh-donate-stat-accent {
+  color: #e65100;
+}
+
+/* ==========================================================================
+   Shared Badges, Headings & Icon Themes
+   ========================================================================== */
+.sh-donate-band {
+  padding: clamp(2.75rem, 5vw, 4.75rem) 0;
+}
+
+.sh-donate-band--tinted {
+  background-color: #fbfcfd;
+  border-top: 1px solid rgba(226, 232, 240, 0.78);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.78);
+}
+
+.sh-donate-band--warm {
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf5 55%, #ffffff 100%);
+}
+
+.sh-donate-section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(2rem, 4vw, 2.75rem) auto;
+}
+
+.sh-donate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: #fff3e0;
+  color: #e65100;
+  border: 1px solid rgba(230, 81, 0, 0.2);
+  margin-bottom: 0.85rem;
+}
+
+.sh-donate-page h2.sh-donate-section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0 0 0.75rem 0;
+}
+
+.sh-donate-highlight {
+  color: #e65100;
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.sh-donate-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 6px;
+  background: rgba(230, 81, 0, 0.18);
+  border-radius: 3px;
+  z-index: -1;
+}
+
+.sh-donate-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.sh-donate-icon--orange { background: #fff3e0; color: #e65100; }
+.sh-donate-icon--blue { background: #e0f2fe; color: #0284c7; }
+.sh-donate-icon--rose { background: #ffe4e6; color: #e11d48; }
+.sh-donate-icon--emerald { background: #d1fae5; color: #059669; }
+.sh-donate-icon--amber { background: #fef3c7; color: #d97706; }
+.sh-donate-icon--purple { background: #f3e8ff; color: #7e22ce; }
+
+/* ==========================================================================
+   Main Two-Column Donation Layout
+   ========================================================================== */
+.sh-donate-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.sh-donate-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.sh-donate-info-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-radius: 20px;
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  box-shadow: 0 8px 26px -10px rgba(15, 23, 42, 0.06);
+}
+
+.sh-donate-info-card--accent {
+  border-top: 4px solid #e65100;
+}
+
+.sh-donate-page h2.sh-donate-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  line-height: 1.3;
+  margin: 0 0 0.7rem 0;
+}
+
+.sh-donate-body {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #475569;
+  margin: 0;
+}
+
+.sh-donate-checklist {
+  list-style: none;
+  margin: 1rem 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sh-donate-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 0.55rem 0.75rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.sh-donate-check-icon {
+  color: #059669;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* How You Can Help 2x2 Mini Cards */
+.sh-donate-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.sh-donate-help-tile {
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid rgba(226, 232, 240, 0.88);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sh-donate-help-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 81, 0, 0.3);
+}
+
+.sh-donate-help-icon {
+  font-size: 1.15rem;
+  color: #e65100;
+}
+
+.sh-donate-help-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.sh-donate-help-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 0;
+}
+
+/* 80G Trust Card */
+.sh-donate-trust-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+}
+
+.sh-donate-trust-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #065f46;
+  margin: 0 0 0.25rem 0;
+}
+
+.sh-donate-trust-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #334155;
+  margin: 0;
+}
+
+.sh-donate-trust-codes {
+  margin-top: 0.45rem;
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+/* ==========================================================================
+   Donation Form Card
+   ========================================================================== */
+.sh-donate-form-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-top: 4px solid #e65100;
+  border-radius: 24px;
+  padding: clamp(1.5rem, 3.2vw, 2.25rem);
+  box-shadow: 0 22px 50px -14px rgba(15, 23, 42, 0.12);
+  scroll-margin-top: 96px;
+}
+
+.sh-donate-form-head {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: 1.35rem;
+}
+
+.sh-donate-page h2.sh-donate-form-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.sh-donate-form-sub {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin: 0.15rem 0 0 0;
+}
+
+/* Quick Preset Amount Chips */
+.sh-donate-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+}
+
+.sh-donate-preset-btn {
+  flex: 1 1 78px;
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(203, 213, 225, 0.95);
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sh-donate-preset-btn:hover {
+  border-color: #e65100;
+  color: #e65100;
+  background: #fff8f2;
+  transform: translateY(-1px);
+}
+
+.sh-donate-preset-btn.is-selected {
+  background: #e65100;
+  border-color: #e65100;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(230, 81, 0, 0.3);
+}
+
+.sh-donate-submit-btn {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff5722 0%, #e65100 100%);
+  color: #ffffff;
+  font-size: 1.02rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 6px 20px rgba(230, 81, 0, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.sh-donate-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(230, 81, 0, 0.52);
+  filter: brightness(1.05);
+}
+
+/* ==========================================================================
+   Last Year's Impact 4-Card Grid
+   ========================================================================== */
+.sh-donate-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.35rem;
+}
+
+.sh-donate-impact-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-radius: 18px;
+  padding: 1.65rem 1.45rem;
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sh-donate-impact-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 81, 0, 0.28);
+  box-shadow: 0 16px 32px -6px rgba(230, 81, 0, 0.12);
+}
+
+.sh-donate-impact-card:hover .sh-donate-icon-badge {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.sh-donate-page h3.sh-donate-impact-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Disbursement of Funds Progress Breakdown
+   ========================================================================== */
+.sh-donate-funds-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.sh-donate-fund-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-radius: 18px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+}
+
+.sh-donate-fund-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.sh-donate-fund-label {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.sh-donate-fund-pct {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.sh-donate-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.sh-donate-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-fill--emerald { background: linear-gradient(90deg, #10b981, #059669); }
+.sh-fill--blue { background: linear-gradient(90deg, #38bdf8, #0284c7); }
+.sh-fill--amber { background: linear-gradient(90deg, #fbbf24, #d97706); }
+.sh-fill--slate { background: linear-gradient(90deg, #94a3b8, #64748b); }
+
+/* ==========================================================================
+   Focus Visible States (WCAG 2.2 AA)
+   ========================================================================== */
+.sh-donate-hero-cta:focus-visible,
+.sh-donate-preset-btn:focus-visible,
+.sh-donate-submit-btn:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes shDonateFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shDonateFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (320px - 1920px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .sh-donate-impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991px) {
+  .sh-donate-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .sh-donate-stats-grid,
+  .sh-donate-help-grid,
+  .sh-donate-impact-grid,
+  .sh-donate-funds-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sh-donate-stat-card {
+    padding: 1.25rem;
+  }
+
+  .sh-donate-stats-band {
+    margin-top: -2.25rem;
+  }
+
+  .sh-donate-hero-cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 379px) {
+  .sh-donate-container {
+    padding: 0 0.85rem;
+  }
+
+  .sh-donate-form-card,
+  .sh-donate-info-card {
+    padding: 1.2rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-donate-hero-content,
+  .sh-donate-hero-icon {
+    animation: none !important;
+  }
+
+  .sh-donate-hero-cta,
+  .sh-donate-stat-card,
+  .sh-donate-help-tile,
+  .sh-donate-preset-btn,
+  .sh-donate-submit-btn,
+  .sh-donate-impact-card,
+  .sh-donate-icon-badge,
+  .sh-donate-progress-fill {
+    transition: none !important;
+  }
+}

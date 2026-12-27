@@ -1,47 +1,23 @@
-import shivjayanti24 from "../../Assets/shivjayanti24.jpg";
-import shivjayanti from "../../Assets/shivjayanti.jpg";
-import thirdImage from "../../Assets/homeImages/thirdImage.jpg";
-import { useState,useEffect } from "react";
-import Navbar from "../Navbar";
+import React from "react";
+import { FaHandHoldingMedical } from "react-icons/fa";
+import DepartmentShell from "../shared/DepartmentShell";
 import HealthHistory from "./HealthHistory";
-const Health = () =>
-{
+import thirdImage from "../../Assets/homeImages/thirdImage.jpg";
 
-    const images = [
-      thirdImage,
-        // shivjayanti21,
-        // shivjayanti24, // the imported image
-     
-      ];
-
-      const [currentIndex, setCurrentIndex] = useState(0);
-
-      useEffect(() => {
-        const interval = setInterval(() => {
-          setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length); // loop back to the first image
-        }, 2000); // change image every 1 second
-    
-        return () => clearInterval(interval); // clean up the interval on component unmount
-      }, [images.length]);
-
-
-
-
-
-    return (
-         <div>
-        <Navbar/>
-
- <      div className="home-container">
- <      div>
-          {/* Display the current image */}
-          <img src={images[currentIndex]} alt="Slider" />
-        </div>
-
-        <HealthHistory/>
-        </div>
-        </div>
-    )
-}
+const Health = () => {
+  return (
+    <DepartmentShell
+      theme="rose"
+      badge="Healthcare Initiative"
+      icon={<FaHandHoldingMedical />}
+      title="Medical & Health Camps"
+      subtitle="Delivering free full-body checkups, dental care, eye care, and essential medicines across schools and rural villages."
+      bannerImage={thirdImage}
+      activeRoute="/health"
+    >
+      <HealthHistory />
+    </DepartmentShell>
+  );
+};
 
 export default Health;

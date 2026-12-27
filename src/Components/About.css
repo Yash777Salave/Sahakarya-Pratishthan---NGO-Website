@@ -1,66 +1,1282 @@
-.about-us-container {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    padding: 20px;
-    /* background-color: #f9f9f9; */
-    border-radius: 8px;
-  }
-  
-  .about-us-header {
-    text-align: center;
-    background-color: #4CAF50;
-    color: white;
-    padding: 20px;
-    border-radius: 8px;
-  }
-  
-  .about-us-header h1 {
-    margin: 0;
-    font-size: 36px;
-  }
-  
-  .about-us-section {
-    margin: 20px 0;
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-  
-  .about-us-section h2 {
-    font-size: 28px;
-    color:#FF5733;
-    font-weight: bold;
+/* ==========================================================================
+   Sahakarya Pratishthan About Us Page Styles (About.css)
+   Matches Home / Work / Testimonial / Footer Design System
+   WCAG 2.2 AA Accessible | Mobile-First Responsive | GPU-Only Animations
+   ========================================================================== */
 
+.sh-about-page {
+  width: 100%;
+  color: var(--sh-text-primary, #1e293b);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.sh-about-page *,
+.sh-about-page *::before,
+.sh-about-page *::after {
+  box-sizing: border-box;
+}
+
+.sh-about-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3.5vw, 2.5rem);
+  width: 100%;
+}
+
+/* ==========================================================================
+   Alternating Section Bands (Matches Home Rhythm)
+   ========================================================================== */
+.sh-about-band {
+  padding: clamp(3rem, 5.5vw, 5rem) 0;
+  position: relative;
+  scroll-margin-top: 96px;
+}
+
+.sh-about-band--white {
+  background-color: #ffffff;
+}
+
+.sh-about-band--tinted {
+  background-color: #fbfcfd;
+  border-top: 1px solid rgba(226, 232, 240, 0.75);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+}
+
+.sh-about-band--warm {
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf5 50%, #ffffff 100%);
+}
+
+/* ==========================================================================
+   Shared Badges, Headings & Highlights (Resets App.css Global Tag Rules)
+   ========================================================================== */
+.sh-about-section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto clamp(2rem, 4vw, 2.85rem) auto;
+}
+
+.sh-about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: var(--sh-primary-light, #fff3e0);
+  color: var(--sh-primary, #e65100);
+  border: 1px solid rgba(230, 81, 0, 0.2);
+  margin-bottom: 0.8rem;
+}
+
+.sh-about-badge-icon {
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.sh-about-page h2.sh-about-section-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0 0 0.85rem 0;
+}
+
+.sh-about-page h3.sh-about-card-heading {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+}
+
+.sh-about-title-highlight {
+  color: var(--sh-primary, #e65100);
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.sh-about-title-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 6px;
+  background-color: rgba(230, 81, 0, 0.18);
+  border-radius: 3px;
+  z-index: -1;
+}
+
+.sh-about-section-desc {
+  font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+  color: var(--sh-text-secondary, #475569);
+  line-height: 1.65;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Themed Icon Badges (Matches Work.css Palette & Hover Motion)
+   ========================================================================== */
+.sh-about-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-about-icon-badge--sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+.sh-about-icon--orange {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.sh-about-icon--blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.sh-about-icon--rose {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.sh-about-icon--emerald {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.sh-about-icon--amber {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.sh-about-icon--purple {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.sh-about-icon-float {
+  animation: shAboutFloat 4s ease-in-out infinite;
+}
+
+/* Decorative corner watermark (Matches Testimonial.css) */
+.sh-about-watermark {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  color: rgba(230, 81, 0, 0.055);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   Hero Banner
+   ========================================================================== */
+.sh-about-hero {
+  position: relative;
+  min-height: clamp(320px, 54vh, 490px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 5.25rem) clamp(1rem, 3.5vw, 2.5rem) 4.75rem;
+}
+
+@media (min-width: 1024px) {
+  .sh-about-hero {
+    background-attachment: fixed;
   }
-  
-  .about-us-section p {
-    font-size: 16px;
-    line-height: 1.6;
-    
+}
+
+.sh-about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.66) 0%,
+    rgba(11, 17, 32, 0.82) 100%
+  );
+  z-index: 0;
+}
+
+.sh-about-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(230, 81, 0, 0.25) 0%,
+    transparent 60%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sh-about-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 780px;
+  animation: shAboutFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sh-about-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.05rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff3e0;
+  background-color: rgba(230, 81, 0, 0.25);
+  border: 1px solid rgba(255, 152, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 1.15rem;
+}
+
+.sh-about-hero-badge-icon {
+  font-size: 0.92rem;
+  color: #ffb74d;
+  animation: shAboutFloat 3.6s ease-in-out infinite;
+}
+
+.sh-about-page h1.sh-about-hero-title {
+  font-size: clamp(2.65rem, 6.5vw, 4.9rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.sh-about-hero-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 1rem 0 0 0;
+  max-width: 620px;
+}
+
+.sh-about-hero-accent {
+  display: block;
+  width: 72px;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff9800 0%, #e65100 100%);
+  margin-top: 1.35rem;
+  animation: shAboutExpand 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.sh-about-scroll-cue {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  animation: shAboutBounce 2.4s ease-in-out infinite;
+}
+
+.sh-about-scroll-cue:hover {
+  background: rgba(230, 81, 0, 0.88);
+  border-color: #ff9800;
+}
+
+/* ==========================================================================
+   Quick Section Jump Navigation (Resets App.css Global nav Styles)
+   ========================================================================== */
+.sh-about-page nav.sh-about-quicknav {
+  display: block;
+  min-height: auto;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  padding: 0.85rem 0;
+  width: 100%;
+}
+
+.sh-about-quicknav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.15rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sh-about-quicknav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.05rem;
+  min-height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.sh-about-quicknav-btn:hover {
+  border-color: rgba(230, 81, 0, 0.35);
+  color: var(--sh-primary, #e65100);
+  background-color: #fff8f2;
+  transform: translateY(-1px);
+}
+
+.sh-about-quicknav-btn.is-active {
+  background-color: var(--sh-primary, #e65100);
+  border-color: var(--sh-primary, #e65100);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(230, 81, 0, 0.28);
+}
+
+/* ==========================================================================
+   1A. "What We Do at a Glance" 6-Card Strip
+   ========================================================================== */
+.sh-about-focus-grid {
+  list-style: none;
+  margin: 0 0 2.5rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.sh-about-focus-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 76px;
+}
+
+.sh-about-focus-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(230, 81, 0, 0.32);
+  box-shadow: 0 12px 24px -6px rgba(230, 81, 0, 0.14);
+}
+
+.sh-about-focus-card:hover .sh-about-icon-badge {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.sh-about-focus-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.sh-about-focus-label {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.sh-about-focus-hint {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.sh-about-focus-arrow {
+  font-size: 0.85rem;
+  color: var(--sh-primary, #e65100);
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.sh-about-focus-card:hover .sh-about-focus-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   1B. About Us Structured Overview Card
+   ========================================================================== */
+.sh-about-intro-card {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-top: 4px solid var(--sh-primary, #e65100);
+  border-radius: 24px;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.75rem);
+  box-shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.08),
+              0 2px 8px -1px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.sh-about-card-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.sh-about-card-head .sh-about-badge {
+  margin-bottom: 0.25rem;
+}
+
+.sh-about-card-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.sh-about-overview-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sh-about-overview-row {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.sh-about-overview-row:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.sh-about-overview-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0f172a;
+  margin-bottom: 0.55rem;
+}
+
+.sh-about-mini-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.sh-about-overview-text {
+  font-size: clamp(0.98rem, 1.22vw, 1.06rem);
+  line-height: 1.76;
+  color: #334155;
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. Who Are We? Grid
+   ========================================================================== */
+.sh-about-who-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.sh-about-who-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
+  padding: 1.55rem 1.45rem;
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-about-who-card--featured {
+  grid-column: 1 / -1;
+  border-left: 4px solid var(--sh-primary, #e65100);
+  background: linear-gradient(135deg, #fffaf5 0%, #ffffff 65%);
+}
+
+.sh-about-who-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -4px rgba(230, 81, 0, 0.11),
+              0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  border-color: rgba(230, 81, 0, 0.28);
+  transition-delay: 0ms !important;
+}
+
+.sh-about-who-card:hover .sh-about-icon-badge {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.sh-about-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.sh-about-card-text {
+  font-size: clamp(0.94rem, 1.1vw, 1.01rem);
+  line-height: 1.66;
+  color: #475569;
+  margin: 0;
+}
+
+/* ==========================================================================
+   3. Our Vision Grid (Matches Work.css 4-Card Impact Grid)
+   ========================================================================== */
+.sh-about-vision-grid {
+  list-style: none;
+  margin: 0 0 2rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+.sh-about-vision-item {
+  display: flex;
+}
+
+.sh-about-vision-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
+  padding: 1.65rem 1.45rem;
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-about-vision-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px -4px rgba(230, 81, 0, 0.13),
+              0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  border-color: rgba(230, 81, 0, 0.32);
+}
+
+.sh-about-vision-card:hover .sh-about-icon-badge {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.sh-about-card-action {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sh-primary, #e65100);
+}
+
+.sh-about-card-arrow {
+  font-size: 0.82rem;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-about-vision-card:hover .sh-about-card-arrow {
+  transform: translateX(4px);
+}
+
+.sh-about-vision-note {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.3rem 1.65rem;
+  background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%);
+  border: 1px solid rgba(230, 81, 0, 0.18);
+  border-radius: 16px;
+}
+
+.sh-about-note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.sh-about-vision-note p {
+  font-size: clamp(0.95rem, 1.15vw, 1.02rem);
+  line-height: 1.66;
+  color: #334155;
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. Our Mission Cards & 2-Phase Snapshot
+   ========================================================================== */
+.sh-about-mission-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.sh-about-mission-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 20px;
+  padding: clamp(1.45rem, 3vw, 2.15rem);
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-about-mission-card--lead {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.4rem;
+  border-top: 4px solid var(--sh-primary, #e65100);
+  background: linear-gradient(135deg, #fffaf5 0%, #ffffff 70%);
+}
+
+.sh-about-mission-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.sh-about-inline-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sh-primary, #e65100);
+}
+
+.sh-about-mission-lead-text {
+  font-size: clamp(1.04rem, 1.45vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.62;
+  color: #0f172a;
+  margin: 0;
+}
+
+.sh-about-mission-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -4px rgba(230, 81, 0, 0.11),
+              0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  border-color: rgba(230, 81, 0, 0.28);
+  transition-delay: 0ms !important;
+}
+
+.sh-about-mission-card:hover .sh-about-icon-badge {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+/* Compact Visual Phase 1 -> Phase 2 Pill Flow */
+.sh-about-phase-pills {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sh-about-phase-pill {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  background-color: #ecfdf5;
+  border: 1px solid rgba(5, 150, 105, 0.22);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.sh-about-phase-pill--next {
+  background-color: #fff3e0;
+  border-color: rgba(230, 81, 0, 0.22);
+  color: #9a3412;
+}
+
+.sh-about-phase-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.82;
+}
+
+.sh-about-phase-arrow {
+  font-size: 0.85rem;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. Our Story Timeline Card
+   ========================================================================== */
+.sh-about-story-card {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 24px;
+  padding: clamp(1.85rem, 4.5vw, 3.1rem) clamp(1.2rem, 4vw, 2.85rem);
+  box-shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.08),
+              0 2px 8px -1px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.sh-about-story-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.15rem;
+}
+
+.sh-about-story-timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 23px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(225, 29, 72, 0.3) 0%,
+    rgba(230, 81, 0, 0.4) 50%,
+    rgba(5, 150, 105, 0.32) 100%
+  );
+  border-radius: 9999px;
+}
+
+.sh-about-story-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.sh-about-story-node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-about-story-step:hover .sh-about-story-node {
+  transform: scale(1.12);
+}
+
+.sh-about-story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.sh-about-story-chapter {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sh-primary, #e65100);
+}
+
+.sh-about-page h3.sh-about-story-heading {
+  font-size: clamp(1.12rem, 1.5vw, 1.3rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0 0 0.2rem 0;
+}
+
+.sh-about-story-text {
+  font-size: clamp(0.96rem, 1.2vw, 1.05rem);
+  line-height: 1.76;
+  color: #334155;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Connected Action Band (Matches Work.css CTA Box)
+   ========================================================================== */
+.sh-about-cta-section {
+  padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(3.5rem, 6vw, 5rem) 0;
+  background-color: #ffffff;
+}
+
+.sh-about-cta-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+  text-align: center;
+}
+
+.sh-about-cta-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 80% 20%,
+    rgba(230, 81, 0, 0.28) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.sh-about-page h2.sh-about-cta-title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: none;
+  font-family: inherit;
+  margin: 0 0 0.75rem 0;
+}
+
+.sh-about-cta-subtitle {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  color: #cbd5e1;
+  line-height: 1.6;
+  max-width: 620px;
+  margin: 0 auto 1.85rem auto;
+}
+
+.sh-about-cta-buttons {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.sh-about-btn-primary,
+.sh-about-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.8rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 9999px;
+  min-height: 48px;
+  transition: transform 0.22s ease,
+              box-shadow 0.22s ease,
+              background-color 0.22s ease,
+              border-color 0.22s ease,
+              filter 0.22s ease;
+}
+
+.sh-about-btn-primary {
+  background: linear-gradient(135deg, #ff5722 0%, #e65100 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(230, 81, 0, 0.45);
+}
+
+.sh-about-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(230, 81, 0, 0.55);
+  filter: brightness(1.05);
+}
+
+.sh-about-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sh-about-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Focus Visible States (WCAG 2.2 AA)
+   ========================================================================== */
+.sh-about-scroll-cue:focus-visible,
+.sh-about-quicknav-btn:focus-visible,
+.sh-about-focus-card:focus-visible,
+.sh-about-vision-card:focus-visible,
+.sh-about-btn-primary:focus-visible,
+.sh-about-btn-secondary:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Scroll Reveal & Keyframe Animations
+   ========================================================================== */
+.sh-about-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-about-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes shAboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
-  
-  .about-us-section ul {
-    list-style-type: none;
-    padding: 0;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  .about-us-section ul li {
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 8px;
+}
+
+@keyframes shAboutExpand {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
   }
-  
-  .about-us-section ul li::before {
-    content: "✔️ ";
-    color: #4CAF50;
+  to {
+    opacity: 1;
+    transform: scaleX(1);
   }
-  
-  .about-us-section p ul {
-    padding-left: 20px;
+}
+
+@keyframes shAboutFloat {
+  0%, 100% {
+    transform: translateY(0);
   }
-  
-  .about-us-section p br {
-    margin-bottom: 15px;
+  50% {
+    transform: translateY(-5px);
   }
-  
+}
+
+@keyframes shAboutBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (320px - 1920px)
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .sh-about-container {
+    max-width: 1360px;
+  }
+}
+
+/* Tablet Landscape & Medium Desktop */
+@media (max-width: 1199px) {
+  .sh-about-vision-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .sh-about-phase-pills {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sh-about-phase-pill {
+    flex: none;
+  }
+
+  .sh-about-phase-arrow {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* Tablet Portrait */
+@media (max-width: 1023px) {
+  .sh-about-focus-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (Below 768px) */
+@media (max-width: 767px) {
+  .sh-about-hero {
+    min-height: 290px;
+    padding-bottom: 4.5rem;
+  }
+
+  .sh-about-quicknav-list {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .sh-about-quicknav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sh-about-focus-grid,
+  .sh-about-who-grid,
+  .sh-about-vision-grid,
+  .sh-about-mission-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .sh-about-who-card {
+    padding: 1.25rem;
+    gap: 0.95rem;
+  }
+
+  .sh-about-mission-card--lead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .sh-about-phase-pills {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sh-about-phase-pill {
+    flex: none;
+  }
+
+  .sh-about-phase-arrow {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+
+  .sh-about-vision-note {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    gap: 0.85rem;
+  }
+
+  .sh-about-story-timeline::before {
+    left: 20px;
+  }
+
+  .sh-about-story-step {
+    gap: 1rem;
+  }
+
+  .sh-about-story-node {
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+  }
+
+  .sh-about-cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sh-about-btn-primary,
+  .sh-about-btn-secondary {
+    width: 100%;
+  }
+
+  .sh-about-watermark {
+    top: 1rem;
+    right: 1rem;
+    font-size: 4rem;
+  }
+}
+
+/* Ultra-Small Mobile (Below 380px) */
+@media (max-width: 379px) {
+  .sh-about-container {
+    padding: 0 0.85rem;
+  }
+
+  .sh-about-icon-badge {
+    width: 42px;
+    height: 42px;
+    font-size: 1.12rem;
+    border-radius: 12px;
+  }
+
+  .sh-about-intro-card,
+  .sh-about-story-card {
+    padding: 1.45rem 1.05rem;
+    border-radius: 18px;
+  }
+}
+
+/* Reduced Motion Preferences (WCAG 2.2 AA) */
+@media (prefers-reduced-motion: reduce) {
+  .sh-about-hero-content,
+  .sh-about-hero-accent,
+  .sh-about-hero-badge-icon,
+  .sh-about-icon-float,
+  .sh-about-scroll-cue {
+    animation: none !important;
+  }
+
+  .sh-about-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sh-about-quicknav-btn,
+  .sh-about-focus-card,
+  .sh-about-focus-arrow,
+  .sh-about-who-card,
+  .sh-about-vision-card,
+  .sh-about-mission-card,
+  .sh-about-icon-badge,
+  .sh-about-card-arrow,
+  .sh-about-story-node,
+  .sh-about-btn-primary,
+  .sh-about-btn-secondary {
+    transition: none !important;
+  }
+}
