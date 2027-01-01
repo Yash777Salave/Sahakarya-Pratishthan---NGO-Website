@@ -1,39 +1,22 @@
-import shivjayanti24 from "../../Assets/shivjayanti24.jpg";
-import shivjayanti from "../../Assets/shivjayanti.jpg";
-import firstImage from "../../Assets/homeImages/firstImage.jpg";
-import { useState, useEffect } from "react";
+import React from "react";
+import { FaTree } from "react-icons/fa";
+import DepartmentShell from "../shared/DepartmentShell";
 import TreePlantationhistory from "./TreePlantationhistory";
-import Navbar from "../Navbar";
+import firstImage from "../../Assets/homeImages/firstImage.jpg";
+
 const Treeplantation = () => {
-  const images = [
-    firstImage,
-    // shivjayanti21,
-    // shivjayanti24, // the imported image
-  ];
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length); // loop back to the first image
-    }, 2000); // change image every 1 second
-
-    return () => clearInterval(interval); // clean up the interval on component unmount
-  }, [images.length]);
-
   return (
-    <div>
-      <Navbar />
-
-      <div className="home-container">
-        <div>
-          {/* Display the current image */}
-          <img src={images[currentIndex]} alt="Slider" />
-        </div>
-
-        <TreePlantationhistory />
-      </div>
-    </div>
+    <DepartmentShell
+      theme="emerald"
+      badge="Environment Initiative"
+      icon={<FaTree />}
+      title="Tree Plantation & Greening"
+      subtitle="Planting and nurturing native saplings across schools, public grounds, and green corridors for a sustainable tomorrow."
+      bannerImage={firstImage}
+      activeRoute="/treeplantation"
+    >
+      <TreePlantationhistory />
+    </DepartmentShell>
   );
 };
 

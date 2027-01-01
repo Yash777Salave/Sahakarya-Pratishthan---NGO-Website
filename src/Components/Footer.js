@@ -143,24 +143,24 @@ const Footer = () => {
             </div> */}
 
             {/* Social Media Links */}
-            <div
+            <ul
               className="sh-footer-socials"
-              role="list"
               aria-label="Social media profiles"
             >
               {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`sh-social-link ${social.className}`}
-                  aria-label={social.ariaLabel}
-                >
-                  {social.icon}
-                </a>
+                <li key={social.name}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`sh-social-link ${social.className}`}
+                    aria-label={social.ariaLabel}
+                  >
+                    {social.icon}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Column 2: Quick Navigation */}

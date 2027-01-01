@@ -1,39 +1,22 @@
-import shivjayanti24 from "../../Assets/shivjayanti24.jpg";
-import firstImage from "../../Assets/homeImages/firstImage.jpg";
-import shivjayanti21 from "../../Assets/shivjayanti21.jpg";
-import { useState, useEffect } from "react";
+import React from "react";
+import { FaUtensils } from "react-icons/fa";
+import DepartmentShell from "../shared/DepartmentShell";
 import FoodDonationHistory from "./FoodDonationHistory";
-import Navbar from "../Navbar";
+import firstImage from "../../Assets/homeImages/firstImage.jpg";
+
 const FoodDonation = () => {
-  const images = [
-    // shivjayanti,
-    // shivjayanti21,
-    firstImage, // the imported image
-  ];
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length); // loop back to the first image
-    }, 2000); // change image every 1 second
-
-    return () => clearInterval(interval); // clean up the interval on component unmount
-  }, [images.length]);
-
   return (
-    <div>
-      <Navbar />
-
-      <div className="home-container">
-        <div>
-          {/* Display the current image */}
-          <img src={images[currentIndex]} alt="Slider" />
-        </div>
-
-        <FoodDonationHistory />
-      </div>
-    </div>
+    <DepartmentShell
+      theme="orange"
+      badge="Food Relief Initiative"
+      icon={<FaUtensils />}
+      title="Food Donation & Nutrition"
+      subtitle="Distributing wholesome meals and essential dry grocery kits to marginalized families, elderly shelters, and communities in need."
+      bannerImage={firstImage}
+      activeRoute="/foodDonation"
+    >
+      <FoodDonationHistory />
+    </DepartmentShell>
   );
 };
 
